@@ -1,0 +1,14 @@
+import java.util.ArrayList;
+
+class solution {
+    public ArrayList<Integer> decodeArray(int[] presum) {
+        ArrayList<Integer> arr = new ArrayList<>(presum.length);
+        arr.add(presum[0]);
+
+        for (int i = 1; i < presum.length; i++) {
+            arr.add(presum[i] - presum[i - 1]);
+        }
+
+        return arr;
+    }
+}
